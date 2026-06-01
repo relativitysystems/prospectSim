@@ -57,6 +57,7 @@ Fill in your values in `.env`:
 | `OPENAI_API_KEY` | platform.openai.com |
 | `INNGEST_EVENT_KEY` | Inngest dashboard → Event keys |
 | `INNGEST_SIGNING_KEY` | Inngest dashboard → Signing keys |
+| `INNGEST_DEV` | Set to `1` for local development — disables signature verification so you don't need real Inngest keys |
 
 ### 3. Create Supabase tables
 
@@ -65,15 +66,17 @@ Run the SQL below in your Supabase SQL editor (Database → SQL Editor).
 ### 4. Start the server
 
 ```bash
-node server.js
+npm run dev
 ```
+
+`dev` uses `--watch` so the server restarts automatically when you save a file. Use `npm start` if you want to run without auto-restart.
 
 ### 5. Start the Inngest Dev Server (local development)
 
 In a second terminal:
 
 ```bash
-npx inngest-cli@latest dev -u http://localhost:3000/api/inngest
+npm run inngest
 ```
 
 This lets Inngest pick up and run background functions locally.
@@ -108,6 +111,18 @@ CREATE TABLE transcript_analyses (
 
 CREATE INDEX ON transcript_analyses (transcript_id);
 ```
+
+---
+
+## Testing
+
+A sample transcript is included to verify the full pipeline works after setup:
+
+```bash
+node testTranscript.js
+```
+
+This sends a fake investor call through `POST /transcripts`. You should see a `201` response with a `transcript_id`, then watch the `process-transcript` function run in the Inngest dashboard at [http://localhost:8288](http://localhost:8288).
 
 ---
 

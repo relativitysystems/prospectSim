@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "inngest": "npx inngest-cli dev -u http://localhost:3000/api/inngest"
   },
   "repository": {
     "type": "git",
