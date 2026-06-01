@@ -4,8 +4,7 @@ const { analyzeTranscript } = require("../services/openai");
 const { saveAnalysis } = require("../services/supabase");
 
 const processTranscript = inngest.createFunction(
-  { id: "process-transcript" },
-  { event: "transcript/created" },
+  { id: "process-transcript", triggers: [{ event: "transcript/created" }] },
   async ({ event, step }) => {
     const { transcript_id } = event.data;
 
